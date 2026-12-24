@@ -1,0 +1,22 @@
+{
+  "data": {
+    "me": {
+      "userFavorites": {
+        "estimatedArtistsCount": 19,
+        "artists": {
+          "edges": [
+            {
+              "favoritedAt": "2026-10-05T12:00:00.000Z",
+              "node": {
+                "id": "27"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "extensions": {
+    "queryCost": 8
+  }
+}

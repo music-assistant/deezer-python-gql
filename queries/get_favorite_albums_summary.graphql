@@ -1,0 +1,19 @@
+# Get the number of the current user's favorite albums and the newest one.
+# A cheap request (cost ~8) to tell whether the favorite albums changed without
+# paging them: the count changes on a removal, the newest favorite on an addition.
+
+query GetFavoriteAlbumsSummary {
+  me {
+    userFavorites {
+      estimatedAlbumsCount
+      albums(first: 1) {
+        edges {
+          favoritedAt
+          node {
+            id
+          }
+        }
+      }
+    }
+  }
+}

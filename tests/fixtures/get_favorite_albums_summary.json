@@ -1,0 +1,22 @@
+{
+  "data": {
+    "me": {
+      "userFavorites": {
+        "estimatedAlbumsCount": 4,
+        "albums": {
+          "edges": [
+            {
+              "favoritedAt": "2026-12-01T10:00:00.000Z",
+              "node": {
+                "id": "302127"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "extensions": {
+    "queryCost": 8
+  }
+}
