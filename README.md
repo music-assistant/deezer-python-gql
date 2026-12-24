@@ -100,6 +100,9 @@ asyncio.run(main())
 | `get_favorite_playlists(first, after)`        | Paginated favorite playlists                                    |
 | `get_favorite_podcasts(first, after)`         | Paginated favorite podcasts                                     |
 | `get_favorite_audiobooks()`                   | Favorite audiobook IDs with dates (via deprecated endpoint)     |
+| `get_favorite_tracks_summary()`               | Favorite tracks count and the newest one (cost ~8)              |
+| `get_favorite_albums_summary()`               | Favorite albums count and the newest one (cost ~8)              |
+| `get_favorite_artists_summary()`              | Favorite artists count and the newest one (cost ~8)             |
 | `get_podcast_episode_bookmarks(first, after)` | Bookmarked podcast episodes with playback position              |
 | `get_user_playlists(first, after)`            | User's own playlists (not just favorites)                       |
 | `get_personal_tracks(first, after)`           | User's uploaded/personal tracks (restricted access)             |

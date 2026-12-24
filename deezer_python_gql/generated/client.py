@@ -67,11 +67,23 @@ from .get_banned_tracks import GetBannedTracks, GetBannedTracksMe
 from .get_charts import GetCharts, GetChartsCharts
 from .get_family import GetFamily, GetFamilyMe
 from .get_favorite_albums import GetFavoriteAlbums, GetFavoriteAlbumsMe
+from .get_favorite_albums_summary import (
+    GetFavoriteAlbumsSummary,
+    GetFavoriteAlbumsSummaryMe,
+)
 from .get_favorite_artists import GetFavoriteArtists, GetFavoriteArtistsMe
+from .get_favorite_artists_summary import (
+    GetFavoriteArtistsSummary,
+    GetFavoriteArtistsSummaryMe,
+)
 from .get_favorite_audiobooks import GetFavoriteAudiobooks, GetFavoriteAudiobooksMe
 from .get_favorite_playlists import GetFavoritePlaylists, GetFavoritePlaylistsMe
 from .get_favorite_podcasts import GetFavoritePodcasts, GetFavoritePodcastsMe
 from .get_favorite_tracks import GetFavoriteTracks, GetFavoriteTracksMe
+from .get_favorite_tracks_summary import (
+    GetFavoriteTracksSummary,
+    GetFavoriteTracksSummaryMe,
+)
 from .get_flow import GetFlow, GetFlowMe
 from .get_flow_batch import GetFlowBatch, GetFlowBatchMe
 from .get_flow_config_tracks import GetFlowConfigTracks, GetFlowConfigTracksFlowConfig
@@ -1624,6 +1636,36 @@ class DeezerGQLClient(DeezerBaseClient):
         data = self.get_data(response)
         return GetFavoriteAlbums.model_validate(data).me
 
+    async def get_favorite_albums_summary(
+        self, **kwargs: Any
+    ) -> Optional[GetFavoriteAlbumsSummaryMe]:
+        query = gql("""
+            query GetFavoriteAlbumsSummary {
+              me {
+                userFavorites {
+                  estimatedAlbumsCount
+                  albums(first: 1) {
+                    edges {
+                      favoritedAt
+                      node {
+                        id
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            """)
+        variables: dict[str, object] = {}
+        response = await self.execute(
+            query=query,
+            operation_name="GetFavoriteAlbumsSummary",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return GetFavoriteAlbumsSummary.model_validate(data).me
+
     async def get_favorite_artists(
         self,
         first: Union[Optional[int], UnsetType] = UNSET,
@@ -1686,6 +1728,36 @@ class DeezerGQLClient(DeezerBaseClient):
         )
         data = self.get_data(response)
         return GetFavoriteArtists.model_validate(data).me
+
+    async def get_favorite_artists_summary(
+        self, **kwargs: Any
+    ) -> Optional[GetFavoriteArtistsSummaryMe]:
+        query = gql("""
+            query GetFavoriteArtistsSummary {
+              me {
+                userFavorites {
+                  estimatedArtistsCount
+                  artists(first: 1) {
+                    edges {
+                      favoritedAt
+                      node {
+                        id
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            """)
+        variables: dict[str, object] = {}
+        response = await self.execute(
+            query=query,
+            operation_name="GetFavoriteArtistsSummary",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return GetFavoriteArtistsSummary.model_validate(data).me
 
     async def get_favorite_audiobooks(
         self, **kwargs: Any
@@ -1913,6 +1985,36 @@ class DeezerGQLClient(DeezerBaseClient):
         )
         data = self.get_data(response)
         return GetFavoriteTracks.model_validate(data).me
+
+    async def get_favorite_tracks_summary(
+        self, **kwargs: Any
+    ) -> Optional[GetFavoriteTracksSummaryMe]:
+        query = gql("""
+            query GetFavoriteTracksSummary {
+              me {
+                userFavorites {
+                  estimatedTracksCount
+                  tracks(first: 1) {
+                    edges {
+                      favoritedAt
+                      node {
+                        id
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            """)
+        variables: dict[str, object] = {}
+        response = await self.execute(
+            query=query,
+            operation_name="GetFavoriteTracksSummary",
+            variables=variables,
+            **kwargs,
+        )
+        data = self.get_data(response)
+        return GetFavoriteTracksSummary.model_validate(data).me
 
     async def get_flow(self, **kwargs: Any) -> Optional[GetFlowMe]:
         query = gql("""

@@ -1,0 +1,22 @@
+{
+  "data": {
+    "me": {
+      "userFavorites": {
+        "estimatedTracksCount": 16,
+        "tracks": {
+          "edges": [
+            {
+              "favoritedAt": "2026-10-20T13:31:44.000Z",
+              "node": {
+                "id": "3935276381"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "extensions": {
+    "queryCost": 8
+  }
+}

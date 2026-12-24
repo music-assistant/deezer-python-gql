@@ -60,11 +60,14 @@ from deezer_python_gql.generated.get_banned_tracks import GetBannedTracks
 from deezer_python_gql.generated.get_charts import GetCharts
 from deezer_python_gql.generated.get_family import GetFamily
 from deezer_python_gql.generated.get_favorite_albums import GetFavoriteAlbums
+from deezer_python_gql.generated.get_favorite_albums_summary import GetFavoriteAlbumsSummary
 from deezer_python_gql.generated.get_favorite_artists import GetFavoriteArtists
+from deezer_python_gql.generated.get_favorite_artists_summary import GetFavoriteArtistsSummary
 from deezer_python_gql.generated.get_favorite_audiobooks import GetFavoriteAudiobooks
 from deezer_python_gql.generated.get_favorite_playlists import GetFavoritePlaylists
 from deezer_python_gql.generated.get_favorite_podcasts import GetFavoritePodcasts
 from deezer_python_gql.generated.get_favorite_tracks import GetFavoriteTracks
+from deezer_python_gql.generated.get_favorite_tracks_summary import GetFavoriteTracksSummary
 from deezer_python_gql.generated.get_flow import GetFlow
 from deezer_python_gql.generated.get_flow_batch import GetFlowBatch
 from deezer_python_gql.generated.get_flow_config_tracks import GetFlowConfigTracks
@@ -371,6 +374,9 @@ def test_client_has_generated_methods() -> None:
         "get_audiobook",
         "get_audiobook_chapter",
         "get_favorite_audiobooks",
+        "get_favorite_tracks_summary",
+        "get_favorite_albums_summary",
+        "get_favorite_artists_summary",
         "add_audiobook_to_favorite",
         "remove_audiobook_from_favorite",
         "get_music_together_groups",
@@ -1847,6 +1853,58 @@ def test_smoke_get_favorite_audiobooks() -> None:
     assert raw[0].id == "ab_1001"
     assert raw[0].favorited_at == "2025-11-15T10:30:00Z"
     assert raw[2].id == "ab_1003"
+
+
+def test_smoke_get_favorite_tracks_summary() -> None:
+    """Verify GetFavoriteTracksSummary fixture parses with the count and the newest favorite."""
+    data = _load_fixture("get_favorite_tracks_summary.json")
+    me = GetFavoriteTracksSummary.model_validate(data).me
+    assert me is not None
+    assert me.user_favorites.estimated_tracks_count == 16
+    connection = me.user_favorites.tracks
+    assert connection is not None
+    newest = connection.edges[0]
+    assert newest.favorited_at == "2026-10-20T13:31:44.000Z"
+    assert newest.node is not None
+    assert newest.node.id == "3935276381"
+
+
+def test_smoke_get_favorite_albums_summary() -> None:
+    """Verify GetFavoriteAlbumsSummary fixture parses with the count and the newest favorite."""
+    data = _load_fixture("get_favorite_albums_summary.json")
+    me = GetFavoriteAlbumsSummary.model_validate(data).me
+    assert me is not None
+    assert me.user_favorites.estimated_albums_count == 4
+    connection = me.user_favorites.albums
+    assert connection is not None
+    newest = connection.edges[0]
+    assert newest.favorited_at == "2026-12-01T10:00:00.000Z"
+    assert newest.node is not None
+    assert newest.node.id == "302127"
+
+
+def test_smoke_get_favorite_artists_summary() -> None:
+    """Verify GetFavoriteArtistsSummary fixture parses with the count and the newest favorite."""
+    data = _load_fixture("get_favorite_artists_summary.json")
+    me = GetFavoriteArtistsSummary.model_validate(data).me
+    assert me is not None
+    assert me.user_favorites.estimated_artists_count == 19
+    connection = me.user_favorites.artists
+    assert connection is not None
+    newest = connection.edges[0]
+    assert newest.favorited_at == "2026-10-05T12:00:00.000Z"
+    assert newest.node is not None
+    assert newest.node.id == "27"
+
+
+def test_smoke_get_favorite_albums_summary_empty() -> None:
+    """Verify GetFavoriteAlbumsSummary parses a user without favorite albums."""
+    data = _load_fixture("get_favorite_albums_summary_empty.json")
+    me = GetFavoriteAlbumsSummary.model_validate(data).me
+    assert me is not None
+    assert me.user_favorites.estimated_albums_count == 0
+    assert me.user_favorites.albums is not None
+    assert me.user_favorites.albums.edges == []
 
 
 def test_smoke_add_audiobook_to_favorite() -> None:

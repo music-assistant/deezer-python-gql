@@ -226,6 +226,14 @@ from .get_favorite_albums import (
     GetFavoriteAlbumsMeUserFavoritesAlbumsEdgesNode,
     GetFavoriteAlbumsMeUserFavoritesAlbumsPageInfo,
 )
+from .get_favorite_albums_summary import (
+    GetFavoriteAlbumsSummary,
+    GetFavoriteAlbumsSummaryMe,
+    GetFavoriteAlbumsSummaryMeUserFavorites,
+    GetFavoriteAlbumsSummaryMeUserFavoritesAlbums,
+    GetFavoriteAlbumsSummaryMeUserFavoritesAlbumsEdges,
+    GetFavoriteAlbumsSummaryMeUserFavoritesAlbumsEdgesNode,
+)
 from .get_favorite_artists import (
     GetFavoriteArtists,
     GetFavoriteArtistsMe,
@@ -237,6 +245,14 @@ from .get_favorite_artists import (
     GetFavoriteArtistsMeUserFavoritesArtistsEdgesNodeAlbumsEdges,
     GetFavoriteArtistsMeUserFavoritesArtistsEdgesNodeAlbumsEdgesNode,
     GetFavoriteArtistsMeUserFavoritesArtistsPageInfo,
+)
+from .get_favorite_artists_summary import (
+    GetFavoriteArtistsSummary,
+    GetFavoriteArtistsSummaryMe,
+    GetFavoriteArtistsSummaryMeUserFavorites,
+    GetFavoriteArtistsSummaryMeUserFavoritesArtists,
+    GetFavoriteArtistsSummaryMeUserFavoritesArtistsEdges,
+    GetFavoriteArtistsSummaryMeUserFavoritesArtistsEdgesNode,
 )
 from .get_favorite_audiobooks import (
     GetFavoriteAudiobooks,
@@ -270,6 +286,14 @@ from .get_favorite_tracks import (
     GetFavoriteTracksMeUserFavoritesTracksEdges,
     GetFavoriteTracksMeUserFavoritesTracksEdgesNode,
     GetFavoriteTracksMeUserFavoritesTracksPageInfo,
+)
+from .get_favorite_tracks_summary import (
+    GetFavoriteTracksSummary,
+    GetFavoriteTracksSummaryMe,
+    GetFavoriteTracksSummaryMeUserFavorites,
+    GetFavoriteTracksSummaryMeUserFavoritesTracks,
+    GetFavoriteTracksSummaryMeUserFavoritesTracksEdges,
+    GetFavoriteTracksSummaryMeUserFavoritesTracksEdgesNode,
 )
 from .get_flow import (
     GetFlow,
@@ -884,6 +908,12 @@ __all__ = [
     "GetFavoriteAlbumsMeUserFavoritesAlbumsEdges",
     "GetFavoriteAlbumsMeUserFavoritesAlbumsEdgesNode",
     "GetFavoriteAlbumsMeUserFavoritesAlbumsPageInfo",
+    "GetFavoriteAlbumsSummary",
+    "GetFavoriteAlbumsSummaryMe",
+    "GetFavoriteAlbumsSummaryMeUserFavorites",
+    "GetFavoriteAlbumsSummaryMeUserFavoritesAlbums",
+    "GetFavoriteAlbumsSummaryMeUserFavoritesAlbumsEdges",
+    "GetFavoriteAlbumsSummaryMeUserFavoritesAlbumsEdgesNode",
     "GetFavoriteArtists",
     "GetFavoriteArtistsMe",
     "GetFavoriteArtistsMeUserFavorites",
@@ -894,6 +924,12 @@ __all__ = [
     "GetFavoriteArtistsMeUserFavoritesArtistsEdgesNodeAlbumsEdges",
     "GetFavoriteArtistsMeUserFavoritesArtistsEdgesNodeAlbumsEdgesNode",
     "GetFavoriteArtistsMeUserFavoritesArtistsPageInfo",
+    "GetFavoriteArtistsSummary",
+    "GetFavoriteArtistsSummaryMe",
+    "GetFavoriteArtistsSummaryMeUserFavorites",
+    "GetFavoriteArtistsSummaryMeUserFavoritesArtists",
+    "GetFavoriteArtistsSummaryMeUserFavoritesArtistsEdges",
+    "GetFavoriteArtistsSummaryMeUserFavoritesArtistsEdgesNode",
     "GetFavoriteAudiobooks",
     "GetFavoriteAudiobooksMe",
     "GetFavoriteAudiobooksMeFavorites",
@@ -919,6 +955,12 @@ __all__ = [
     "GetFavoriteTracksMeUserFavoritesTracksEdges",
     "GetFavoriteTracksMeUserFavoritesTracksEdgesNode",
     "GetFavoriteTracksMeUserFavoritesTracksPageInfo",
+    "GetFavoriteTracksSummary",
+    "GetFavoriteTracksSummaryMe",
+    "GetFavoriteTracksSummaryMeUserFavorites",
+    "GetFavoriteTracksSummaryMeUserFavoritesTracks",
+    "GetFavoriteTracksSummaryMeUserFavoritesTracksEdges",
+    "GetFavoriteTracksSummaryMeUserFavoritesTracksEdgesNode",
     "GetFlow",
     "GetFlowBatch",
     "GetFlowBatchMe",

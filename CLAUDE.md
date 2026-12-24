@@ -109,6 +109,9 @@ deezer-python-gql/
 │       ├── get_favorite_playlists.py  # Response models: favorite playlists
 │       ├── get_favorite_podcasts.py  # Response models: favorite podcasts
 │       ├── get_favorite_audiobooks.py  # Response models: favorite audiobook IDs
+│       ├── get_favorite_tracks_summary.py   # Response models: favorite track count + newest favorite
+│       ├── get_favorite_albums_summary.py   # Response models: favorite album count + newest favorite
+│       ├── get_favorite_artists_summary.py  # Response models: favorite artist count + newest favorite
 │       ├── get_podcast_episode_bookmarks.py  # Response models: podcast bookmarks
 │       ├── get_music_together_groups.py  # Response models: Music Together groups
 │       ├── get_music_together_group.py  # Response models: single Music Together group
@@ -174,6 +177,9 @@ deezer-python-gql/
 │   ├── get_favorite_playlists.graphql  # GetFavoritePlaylists: paginated favorite playlists
 │   ├── get_favorite_podcasts.graphql  # GetFavoritePodcasts: paginated favorite podcasts
 │   ├── get_favorite_audiobooks.graphql  # GetFavoriteAudiobooks: favorite audiobook IDs
+│   ├── get_favorite_tracks_summary.graphql  # GetFavoriteTracksSummary: count + newest favorite track (cost ~8)
+│   ├── get_favorite_albums_summary.graphql  # GetFavoriteAlbumsSummary: count + newest favorite album (cost ~8)
+│   ├── get_favorite_artists_summary.graphql  # GetFavoriteArtistsSummary: count + newest favorite artist (cost ~8)
 │   ├── get_podcast_episode_bookmarks.graphql  # GetPodcastEpisodeBookmarks: bookmarked episodes
 │   ├── get_music_together_groups.graphql  # GetMusicTogetherGroups: user's Music Together groups
 │   ├── get_music_together_group.graphql  # GetMusicTogetherGroup: single group with tracks
@@ -230,6 +236,10 @@ deezer-python-gql/
 │       ├── get_favorite_playlists.json
 │       ├── get_favorite_podcasts.json
 │       ├── get_favorite_audiobooks.json
+│       ├── get_favorite_tracks_summary.json
+│       ├── get_favorite_albums_summary.json
+│       ├── get_favorite_albums_summary_empty.json
+│       ├── get_favorite_artists_summary.json
 │       ├── get_podcast_episode_bookmarks.json
 │       ├── get_music_together_groups.json
 │       ├── get_music_together_group.json

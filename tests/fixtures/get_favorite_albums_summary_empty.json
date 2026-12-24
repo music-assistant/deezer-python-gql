@@ -1,0 +1,12 @@
+{
+  "data": {
+    "me": {
+      "userFavorites": {
+        "estimatedAlbumsCount": 0,
+        "albums": {
+          "edges": []
+        }
+      }
+    }
+  }
+}
